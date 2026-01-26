@@ -1,0 +1,10 @@
+<!-- size = (74 x n) - 2 -->
+<resources>
+    <dimen name="appwidget_margin">0dp</dimen>
+    <dimen name="appwidget_one_cell">72dp</dimen>
+    <dimen name="appwidget_two_cells">146dp</dimen>
+    <dimen name="appwidget_four_cells">294dp</dimen>
+    <dimen name="hud_font_size">14sp</dimen>
+    <dimen name="dialog_title_margin">3sp</dimen>
+
+</resources>

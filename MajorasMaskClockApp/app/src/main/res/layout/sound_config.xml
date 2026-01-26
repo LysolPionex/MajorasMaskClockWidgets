@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+   	<ScrollView
+	    android:id="@+id/soundConfigScroller"
+	    android:layout_width="match_parent"
+	    android:layout_height="wrap_content"
+	    android:orientation="vertical"
+        android:layout_above="@id/okconfig"
+	    android:background="@drawable/sharp_flat_purple_gradient">
+		<LinearLayout
+		    android:orientation="vertical"
+		    android:id="@+id/soundConfigLinearLayout"
+		    android:layout_width="fill_parent"
+		    android:layout_height="wrap_content"
+		    android:fillViewport="true">
+		   <!-- Play Sounds? -->
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:text="@string/sound_section_title"
+                android:id="@+id/soundTitle"
+                android:layout_gravity="center"
+                android:background="@color/transparent_grey"
+                android:gravity="center"/>
+
+            <CheckBox
+                   android:id="@+id/playSoundsCheckBox"
+                   android:layout_width="fill_parent"
+                   android:layout_height="wrap_content"
+                   android:onClick="onPlaySoundsClicked"
+                   android:text="@string/play_sounds" />
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/volumeSeekbarPrompt"
+                android:text="@string/volume_seekbar_prompt"/>
+
+            <SeekBar
+                android:max="100"
+                android:id="@+id/volumeSeekbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                   android:layout_width="fill_parent"
+                   android:layout_height="wrap_content"
+                   android:id="@+id/dawnSoundSpinnerPrompt"
+                   android:text="@string/dawn_sound_prompt_string"
+                   />
+               <Spinner
+                   android:id="@+id/dawnSoundSpinner"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   android:entries="@array/dawn_sound_array"
+                   android:prompt="@string/dawn_sound_prompt_string"
+                   android:spinnerMode="dialog" />
+               <TextView
+                   android:layout_width="fill_parent"
+                   android:layout_height="wrap_content"
+                   android:id="@+id/duskSoundSpinnerPrompt"
+                   android:text="@string/dusk_sound_prompt_string"
+                   />
+               <Spinner
+                   android:id="@+id/duskSoundSpinner"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   android:entries="@array/dusk_sound_array"
+                   android:prompt="@string/dusk_sound_prompt_string"
+                   android:spinnerMode="dialog" />
+		       
+               <CheckBox
+                   android:id="@+id/playBellTollCheckBox"
+                   android:layout_width="fill_parent"
+                   android:layout_height="wrap_content"
+                   android:onClick="onPlayBellTollClicked"
+                   android:text="@string/hourly_bell_toll_prompt_string" />
+               
+		   <!-- Kerchunk settings -->
+		       <CheckBox
+		           android:id="@+id/playKeychunkCheckBox"
+		           android:layout_width="fill_parent"
+		           android:layout_height="wrap_content"
+		           android:onClick="onPlayKerchunkClicked"
+		           android:text="@string/play_kerchunk" />
+		       <TextView
+		           android:layout_width="fill_parent"
+		           android:layout_height="wrap_content"
+		           android:id="@+id/kerchunkFrequencySpinnerPrompt"
+		           android:text="@string/kerchunk_freq_prompt_string"
+		           />
+		       <Spinner
+		           android:id="@+id/kerchunkFreqSpinner"
+		           android:layout_width="match_parent"
+		           android:layout_height="wrap_content"
+		           android:entries="@array/kerchunk_freq_array"
+		           android:prompt="@string/kerchunk_freq_prompt_string"
+		           android:spinnerMode="dialog" />
+		
+		   <!-- Vibration Settings -->
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="20dp"
+                android:id="@+id/textView2"/>
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:text="@string/vibration_section_title"
+                android:id="@+id/vibrationTitle"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:background="@color/transparent_grey"/>
+
+            <CheckBox
+		           android:id="@+id/enableVibrationCheckBox"
+		           android:layout_width="fill_parent"
+		           android:layout_height="wrap_content"
+		           android:onClick="onEnableKerchunkVibrationClicked"
+		           android:text="@string/enable_kerchunk_vibration" />
+		       <TextView
+		           android:layout_width="fill_parent"
+		           android:layout_height="wrap_content"
+		           android:id="@+id/kerchunkVibrationFrequencySpinnerPrompt"
+		           android:text="@string/kerchunk_vibration_freq_prompt_string"
+		           />
+		       <Spinner
+		           android:id="@+id/kerchunkVibrationFreqSpinner"
+		           android:layout_width="match_parent"
+		           android:layout_height="wrap_content"
+		           android:entries="@array/kerchunk_freq_array"
+		           android:prompt="@string/kerchunk_vibration_freq_prompt_string"
+		           android:spinnerMode="dialog" />
+		       <TextView
+		           android:layout_width="fill_parent"
+		           android:layout_height="wrap_content"
+		           android:id="@+id/kerchunkVibrationStrengthSeekbarPrompt"
+		           android:text="@string/kerchunk_vibration_strength_prompt_string"
+		           />
+		       <SeekBar
+		           android:max="100"
+		           android:id="@+id/kerchunkVibrationSeekbar"
+		           android:layout_width="match_parent"
+		           android:layout_height="wrap_content" />
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="20dp"
+                />
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:text="@string/silent_times_title"
+                android:id="@+id/silentTimesTitle"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:background="@color/transparent_grey"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:text="@string/silent_times_edit_delete_instructions"
+                android:id="@+id/silentTimesEditDeleteInstructions"
+                android:layout_gravity="center_horizontal"
+                />
+
+            <Button
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/addSilentTimeButton"
+                android:text="@string/add_silent_time_string"
+                android:onClick="mainOK"
+                android:gravity="center" />
+
+        </LinearLayout>
+	</ScrollView>
+
+    <Button
+        android:id="@+id/okconfig"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:text="@string/ok_config_string"
+        android:onClick="mainOK" />
+
+</RelativeLayout>

@@ -1,0 +1,7 @@
+<!-- size = (70 x n) - 30 -->
+<resources>
+    <dimen name="appwidget_margin">0dp</dimen>
+    <dimen name="appwidget_one_cell">40dp</dimen>
+    <dimen name="appwidget_two_cells">110dp</dimen>
+    <dimen name="appwidget_four_cells">250dp</dimen>
+</resources>

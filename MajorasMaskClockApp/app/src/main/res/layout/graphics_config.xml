@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ScrollView
+	    android:id="@+id/graphicsConfigScroller"
+	    android:layout_width="match_parent"
+	    android:layout_height="match_parent"
+	    android:orientation="vertical"
+	    android:background="@drawable/pictograph_box_purple_gradient"
+	    android:layout_above="@id/okconfig">
+	    <LinearLayout
+	        android:orientation="vertical"
+	        android:id="@+id/graphicsConfigLinearLayout"
+	        android:layout_width="match_parent"
+	        android:layout_height="wrap_content">
+	        
+	        <!-- Dial style settings -->
+			<TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/clockStyleSpinnerPrompt"
+                android:text="@string/clock_style_prompt_string"
+                android:visibility="gone" />
+	        <Spinner 
+	            android:id="@+id/clockStyleSpinner"
+	            android:layout_width="match_parent"
+	            android:layout_height="wrap_content"
+	            android:entries="@array/clock_style_array"
+	            android:prompt="@string/clock_style_prompt_string"
+	            android:spinnerMode="dialog"
+                android:visibility="gone" />
+	        
+	        <!-- HUD style settings -->
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:id="@+id/diamondDateFontSpinnerPrompt"
+				android:text="@string/diamond_date_font_prompt_string"
+                android:visibility="gone" />
+
+			<Spinner
+				android:id="@+id/diamondDateFontSpinner"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:entries="@array/diamond_date_font_array"
+				android:prompt="@string/diamond_date_font_prompt_string"
+				android:spinnerMode="dialog"
+                android:visibility="gone" />
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:id="@+id/diamondColorSpinnerPrompt"
+				android:text="@string/diamond_color_prompt_string"
+                android:visibility="gone" />
+
+            <Spinner
+	            android:id="@+id/diamondColorSpinner"
+	            android:layout_width="match_parent"
+	            android:layout_height="wrap_content"
+	            android:entries="@array/diamond_color_array"
+	            android:prompt="@string/diamond_color_prompt_string"
+	            android:spinnerMode="dialog"
+                android:visibility="gone" />
+            
+            <LinearLayout
+                android:layout_width="match_parent" 
+                android:layout_height="match_parent"
+                android:orientation="horizontal" >
+                
+	            <com.lysolpionex.MajorasMaskClockWidget.common.ColorPickerView
+			        android:id="@+id/color_picker_view"
+			        style="@style/dialog_color_picker_view_portrait"
+			        android:layout_width="wrap_content"
+	                android:layout_height="140dp"
+                    android:visibility="gone" />
+			        
+			    <LinearLayout
+				    android:layout_width="wrap_content"
+				    android:layout_height="wrap_content"
+				    android:orientation="vertical"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp" >
+			    
+			        <com.lysolpionex.MajorasMaskClockWidget.common.ColorPanelView
+			            android:id="@+id/old_color_panel"
+			            android:layout_width="wrap_content"
+			            android:layout_height="40dp"
+                        android:visibility="gone" />
+			    
+			        <TextView
+			            android:id="@+id/color_panel_arrow"
+			            android:layout_width="match_parent"
+			            android:layout_height="wrap_content" 
+			            android:text="↓"
+			            android:textSize="30sp"
+			            android:gravity="center"
+			            android:textColor="#ffffff"
+                        android:layout_marginBottom="5dp"
+                        android:visibility="gone" />
+			    
+			        <com.lysolpionex.MajorasMaskClockWidget.common.ColorPanelView
+			            android:id="@+id/new_color_panel"
+			            android:layout_width="wrap_content"
+			            android:layout_height="40dp"
+			            android:layout_weight="0.5"
+                        android:visibility="gone" />
+			    
+			    </LinearLayout>
+		    </LinearLayout>
+		    <EditText 
+		        android:id="@+id/color_hex_edit_text"
+                android:layout_width="140dp"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:hint="@string/color_hex_text_edit_hint"
+                android:digits="0123456789ABCDEFabcdef"
+                android:inputType="textCapCharacters"
+                android:visibility="gone" />
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="20dp"
+                />
+	    </LinearLayout>
+	</ScrollView>
+   <Button
+       android:id="@+id/okconfig"
+       android:layout_width="match_parent"
+       android:layout_height="wrap_content"
+       android:layout_alignParentBottom="true"
+       android:layout_centerHorizontal="true"
+       android:onClick="mainOK"
+       android:text="@string/ok_config_string" />
+
+</RelativeLayout>

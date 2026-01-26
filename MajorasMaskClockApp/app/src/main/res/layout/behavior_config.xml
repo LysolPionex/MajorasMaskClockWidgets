@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+    <ScrollView
+        android:id="@+id/behaviorConfigScroller"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_above="@+id/okconfig"
+        android:background="@drawable/masks_purple_gradient">
+	    <LinearLayout
+	        android:orientation="vertical"
+	        android:id="@+id/behaviorConfigLinearLayout"
+	        android:layout_width="fill_parent"
+	        android:layout_height="wrap_content">
+	        <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/willNotAffectHUDGraphicsOnlyAffectsSoundTextView"
+                android:text="@string/will_not_affect_hud_graphics_only_sound_string"
+                />
+			<CheckBox
+				android:id="@+id/useLocalDawnDuskTime"
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/use_local_dawn_dusk_time" />
+	        <TextView
+	            android:layout_width="fill_parent"
+	            android:layout_height="wrap_content"
+	            android:id="@+id/dawnTimeID"
+	            android:text="@string/dawn_time_prompt"
+	            />
+			<TimePicker
+	            android:id="@+id/dawnTimePicker"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content" />
+	        <TextView
+	            android:layout_width="fill_parent"
+	            android:layout_height="wrap_content"
+	            android:id="@+id/duskTimeID"
+	            android:text="@string/dusk_time_prompt"
+	            />
+	        <TimePicker
+	            android:id="@+id/duskTimePicker"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content" />
+	    </LinearLayout>
+	</ScrollView>
+    <Button
+        android:id="@id/okconfig"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:text="@string/ok_config_string"
+        android:onClick="mainOK" />
+</RelativeLayout>

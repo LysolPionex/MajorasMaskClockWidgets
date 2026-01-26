@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider
+  xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="@dimen/appwidget_two_cells"
+    android:minHeight="@dimen/appwidget_two_cells"
+    android:updatePeriodMillis="3600000"
+    android:initialLayout="@layout/analog_widget"
+    android:configure="com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetConfig"
+    android:previewImage="@drawable/preview"
+    android:widgetCategory="keyguard|home_screen"
+    android:resizeMode="horizontal|vertical" />
