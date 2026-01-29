@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.lysolpionex.MajorasMaskClockWidget"
     android:versionCode="57"
     android:versionName="4.16.11.09" >
 
-    <uses-sdk
-        android:minSdkVersion="8"
-        android:targetSdkVersion="19" />
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -28,7 +24,9 @@
         <activity
             android:name=".common.MajorasMaskClockWidgetConfig"
             android:label="@string/title_activity_majoras_mask_clock_widget_config"
-            android:theme="@style/Theme.AppCompat" >
+            android:theme="@style/Theme.AppCompat"
+            android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
@@ -39,7 +37,8 @@
         <receiver
             android:name=".RoundWidget.MajorasMaskRoundClockWidgetProvider"
             android:icon="@drawable/ic_launcher"
-            android:label="Majora&apos;s Mask Clock Widget" >
+            android:label="Majora&apos;s Mask Clock Widget"
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -51,7 +50,8 @@
         <receiver
             android:name=".HudWidget.MajorasMaskHudClockWidgetProvider"
             android:icon="@drawable/ic_launcher"
-            android:label="Majora&apos;s Mask HUD Clock Widget" >
+            android:label="Majora&apos;s Mask HUD Clock Widget"
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -62,20 +62,6 @@
         </receiver>
         <receiver android:name=".RoundWidget.AlarmManagerBroadcastReceiver" />
         <receiver android:name=".HudWidget.AlarmManagerBroadcastReceiver" />
-
-        <activity
-            android:name="com.google.ads.AdActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
-
-        <service android:name=".BillingService" />
-
-        <receiver android:name=".BillingReceiver" >
-            <intent-filter>
-                <action android:name="com.android.vending.billing.IN_APP_NOTIFY" />
-                <action android:name="com.android.vending.billing.RESPONSE_CODE" />
-                <action android:name="com.android.vending.billing.PURCHASE_STATE_CHANGED" />
-            </intent-filter>
-        </receiver>
 
     </application>
 

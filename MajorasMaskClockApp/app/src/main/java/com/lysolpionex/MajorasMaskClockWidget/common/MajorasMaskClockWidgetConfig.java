@@ -6,9 +6,9 @@ import com.lysolpionex.MajorasMaskClockWidget.HudWidget.MajorasMaskHudClockWidge
 import com.lysolpionex.MajorasMaskClockWidget.tabswipe.TabsPagerAdapter;
 
 import android.os.Bundle;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.ActionBar.Tab;
-import android.support.v7.app.ActionBarActivity;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.ActionBar.Tab;
+import androidx.appcompat.app.AppCompatActivity;
 //import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.FragmentTransaction;
@@ -22,11 +22,11 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 
-import android.support.v4.app.NavUtils;
-import android.support.v4.view.ViewPager;
-import android.support.v4.view.ViewPager.OnPageChangeListener;
+import androidx.core.app.NavUtils;
+import androidx.viewpager.widget.ViewPager;
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener;
 
-public class MajorasMaskClockWidgetConfig extends ActionBarActivity implements ActionBar.TabListener
+public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements ActionBar.TabListener
 {
     Button okConfigButton;
     private int mAppWidgetID; // we get this from Android after the config activity
@@ -375,15 +375,15 @@ public class MajorasMaskClockWidgetConfig extends ActionBarActivity implements A
 	}
 
 	@Override
-	public void onTabSelected(Tab tab, android.support.v4.app.FragmentTransaction arg1)
+	public void onTabSelected(Tab tab, androidx.fragment.app.FragmentTransaction arg1)
 	{
 		viewPager.setCurrentItem(tab.getPosition());
 	}
 
 	public void onTabReselected(Tab tab, FragmentTransaction ft){}
 	@Override
-	public void onTabReselected(Tab arg0, android.support.v4.app.FragmentTransaction arg1){}
+	public void onTabReselected(Tab arg0, androidx.fragment.app.FragmentTransaction arg1){}
 	public void onTabUnselected(Tab tab, FragmentTransaction ft){}
 	@Override
-	public void onTabUnselected(Tab arg0, android.support.v4.app.FragmentTransaction arg1){}
+	public void onTabUnselected(Tab arg0, androidx.fragment.app.FragmentTransaction arg1){}
 }

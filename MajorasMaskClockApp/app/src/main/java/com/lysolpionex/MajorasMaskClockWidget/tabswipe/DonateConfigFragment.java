@@ -1,10 +1,10 @@
 package com.lysolpionex.MajorasMaskClockWidget.tabswipe;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
+
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,17 +12,16 @@ import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.Toast;
-import android.widget.TimePicker.OnTimeChangedListener;
 
+import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.Purchase;
 import com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetConfig;
 import com.lysolpionex.MajorasMaskClockWidget.R;
 import com.lysolpionex.MajorasMaskClockWidget.common.MMCW;
 import com.lysolpionex.MajorasMaskClockWidget.common.MMCWPreferences;
-import com.lysolpionex.MajorasMaskClockWidget.common.Utils;
 import com.lysolpionex.MajorasMaskClockWidget.util.IabHelper;
-import com.lysolpionex.MajorasMaskClockWidget.util.IabResult;
-import com.lysolpionex.MajorasMaskClockWidget.util.Inventory;
-import com.lysolpionex.MajorasMaskClockWidget.util.Purchase;
+
+import java.util.List;
 
 public class DonateConfigFragment extends Fragment
 {
@@ -31,7 +30,6 @@ public class DonateConfigFragment extends Fragment
     int mAppWidgetID = 0;
     Context mContext;
     IabHelper mHelper;
-    Inventory mInventory;
     
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -52,40 +50,36 @@ public class DonateConfigFragment extends Fragment
         /*********
          * in-app billing stuff
          *********/
-        mHelper = new IabHelper(mContext, Utils.GetLicenseKey());
-        mHelper.enableDebugLogging(true);
-        
+        mHelper = new IabHelper(mContext);
+
         //perform service binding
         mHelper.startSetup(new IabHelper.OnIabSetupFinishedListener(){
-            public void onIabSetupFinished(IabResult result) {
+            @Override
+            public void onIabSetupFinished(IabHelper.IabResult result) {
                 if (!result.isSuccess()){}            
                 else
                 {
                     // Hooray, IAB is fully set up!
-                    mHelper.queryInventoryAsync( new IabHelper.QueryInventoryFinishedListener()
-                    {
+                    mHelper.queryPurchasesAsync(new IabHelper.OnQueryPurchasesFinishedListener() {
                         @Override
-                        public void onQueryInventoryFinished(IabResult result, Inventory inv)
-                        {
+                        public void onQueryPurchasesFinished(IabHelper.IabResult result, List<Purchase> purchases) {
                             //query failed
-                            if(result.isFailure())
+                            if(!result.isSuccess())
                             {
                                 Log.e(MMCW.LogTag(), "Query failed:"+result.getMessage());
                                 return;
                             }
-                            
+
                             //query succeeded
 //                            Purchase adsHiddenPurchase = inv.getPurchase(MMCW.GetHideAdsAppID());
 //                            mAdsHiddenPurchased = adsHiddenPurchase != null  && MMCW.VerifyPayload(inv.getPurchase(MMCW.GetHideAdsAppID()));
-//                            
+//
 //                            if(mAdsHiddenPurchased)
 //                            {
 //                                setAdVisibility(View.GONE);
 //                                preferences.SetAdsHidden(true);
 //                            }
-                            //TODO: Beedle pic saying "thank you!" 
-                            
-                            mInventory = inv;
+                            //TODO: Beedle pic saying "thank you!"
                         }
                     } );
                 }
@@ -164,53 +158,25 @@ public class DonateConfigFragment extends Fragment
        }
     }
     
-    public void donateClicked(View Source)
-    {
+    public void donateClicked(View Source) {
 //        if(MMCWPreferences.GetAdsHidden(mContext))      //this should never happen - 
 //        {
 //            Log.e(MMCW.LogTag(), "Ads are hidden, but the donate button was clicked!");
 //            return;
 //        }
-        try
-        {
-        	if(Source.getId() == R.id.donateonebutton)
-        	{
-        		mHelper.launchPurchaseFlow(mHostActivity, MMCW.GetDonateOneAppID(), MMCW.RC_REQUEST, mPurchaseFinishedListener, MMCW.GetDonateOnePayload() );
-        	}
-        	else if(Source.getId() == R.id.donatethreebutton)
-        	{
-        		mHelper.launchPurchaseFlow(mHostActivity, MMCW.GetDonateThreeAppID(), MMCW.RC_REQUEST, mPurchaseFinishedListener, MMCW.GetDonateThreePayload() );
-        	}
-        	else if(Source.getId() == R.id.donatefivebutton)
-        	{
-        		mHelper.launchPurchaseFlow(mHostActivity, MMCW.GetDonateFiveAppID(), MMCW.RC_REQUEST, mPurchaseFinishedListener, MMCW.GetDonateFivePayload() );
-        	}
-        	else
-        	{
-        		Toast.makeText(mContext, "That button does not work yet.", Toast.LENGTH_LONG).show();
-        	}
-        }
-        catch(IllegalStateException illegalStateException)
-        {
+        try {
+            if (Source.getId() == R.id.donateonebutton) {
+                mHelper.launchPurchaseFlow(mHostActivity, MMCW.GetDonateOneAppID(), BillingClient.ProductType.INAPP, mPurchaseFinishedListener);
+            } else if (Source.getId() == R.id.donatethreebutton) {
+                mHelper.launchPurchaseFlow(mHostActivity, MMCW.GetDonateThreeAppID(), BillingClient.ProductType.INAPP, mPurchaseFinishedListener);
+            } else if (Source.getId() == R.id.donatefivebutton) {
+                mHelper.launchPurchaseFlow(mHostActivity, MMCW.GetDonateFiveAppID(), BillingClient.ProductType.INAPP, mPurchaseFinishedListener);
+            } else {
+                Toast.makeText(mContext, "That button does not work yet.", Toast.LENGTH_LONG).show();
+            }
+        } catch (IllegalStateException illegalStateException) {
             illegalStateException.printStackTrace();
             Toast.makeText(mContext, "In-app Billing not supported or not setup properly.", Toast.LENGTH_LONG).show();
-        }
-    }
-    
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data)
-    {
-        //Pass on the activity result to the helper for handling
-        if(!mHelper.handleActivityResult(requestCode, resultCode, data))
-        {
-            //not handled, so handle it ourselves (here's where you'd
-            //perform any handling of activity results not related to in-app
-            //billing...
-            super.onActivityResult(requestCode, resultCode, data);
-        }
-        else
-        {
-            Log.i(MMCW.LogTag(), "onActivityResult handled by IABUtil.");
         }
     }
     
@@ -218,21 +184,30 @@ public class DonateConfigFragment extends Fragment
     IabHelper.OnIabPurchaseFinishedListener mPurchaseFinishedListener = new IabHelper.OnIabPurchaseFinishedListener()
     {
         @Override
-        public void onIabPurchaseFinished(IabResult result, Purchase purchase)
-        {   
-            if(!MMCW.VerifyPayload(purchase))
-            {
-                Log.d(MMCW.LogTag(), "Verification failed!");
+        public void onIabPurchaseFinished(IabHelper.IabResult result, @Nullable com.android.billingclient.api.Purchase purchase) {
+            if (result.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+                Log.d(MMCW.LogTag(), "Purchase failed: " + result.getMessage());
                 return;
             }
-            
-//            if(purchase.getSku() == MMCW.GetHideAdsAppID())
-//            {
-//                preferences.SetAdsHidden(true);
-//                setAdVisibility(View.GONE);
-//            }
-            
-            
+
+            if (purchase == null) {
+                Log.d(MMCW.LogTag(), "Purchase succeeded but no purchase object returned");
+                return;
+            }
+
+            // No more manual payload verification needed — Billing Library handles integrity
+            // If you still want extra checks (recommended), verify purchase token/order ID server-side later
+
+/*            String sku = purchase.getProducts().get(0);  // Modern: getProducts() returns list
+
+            // Example: handle "hide ads" donation
+            if (sku.equals(MMCW.GetHideAdsAppID())) {
+                // Grant the feature
+                preferences.SetAdsHidden(true);
+                setAdVisibility(View.GONE);  // or however you hide ads
+                Log.d(MMCW.LogTag(), "Hide ads donation successful: " + sku);
+            }
+*/
         }
     };
 }

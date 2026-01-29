@@ -1,14 +1,14 @@
 package com.lysolpionex.MajorasMaskClockWidget.common;
 
-import com.lysolpionex.MajorasMaskClockWidget.util.Purchase;
+import androidx.annotation.Nullable;
 
 public class MMCW {
-    public static String LogTag() { return "MMCW"; };
-    static String PrefsFileName() { return "MajorasMaskClockWidgetPreferences"; };    
-    public static String GetHideAdsAppID() { return "majoras_mask_hide_ads"; };
-    public static String GetDonateOneAppID() { return "majoras_mask_donate_one"; };
-    public static String GetDonateThreeAppID() { return "majoras_mask_donate_three"; };
-    public static String GetDonateFiveAppID() { return "majoras_mask_donate_five"; };
+    public static String LogTag() { return "MMCW"; }
+    static String PrefsFileName() { return "MajorasMaskClockWidgetPreferences"; }
+    public static String GetHideAdsAppID() { return "majoras_mask_hide_ads"; }
+    public static String GetDonateOneAppID() { return "majoras_mask_donate_one"; }
+    public static String GetDonateThreeAppID() { return "majoras_mask_donate_three"; }
+    public static String GetDonateFiveAppID() { return "majoras_mask_donate_five"; }
     public static String APP_WIDGET_ID_KEY = "AppWidgetIDKeyForBundle";
     public static String EXTRA_WIDGET_TYPE = "MMCWExtraWidgetType";
     
@@ -16,12 +16,12 @@ public class MMCW {
     
     public static int ONE_MINUTE_INTERVAL = 60000;
     public static int HUD_DEGREES_FOR_HOUR = 15;    //24 hours means 360/24 degrees per hour (15 degrees per hour)...
-    public static float HUD_DEGREES_FOR_MINUTE = 0.25f;     //...and since 60 minutes have to be 15 degrees, mintues are 15/60 (.25 degrees per minute)
+    public static float HUD_DEGREES_FOR_MINUTE = 0.25f;     //...and since 60 minutes have to be 15 degrees, minutes are 15/60 (.25 degrees per minute)
     public static int HUD_DEGREES_FOR_SUN_MINUTE = 6;
 
     public static int TEN_SECOND_INTERVAL = 10000;
     public static float HUD_DEGREES_FOR_HOUR_TEN_SECOND_INTERVAL = 2.5f;    //24 hours means 360/24 degrees per hour (15 degrees per hour)...
-    public static float HUD_DEGREES_FOR_MINUTE_TEN_SECOND_INTERVAL = 0.041666667f;     //...and since 60 minutes have to be 15 degrees, mintues are 15/60 (.25 degrees per minute)
+    public static float HUD_DEGREES_FOR_MINUTE_TEN_SECOND_INTERVAL = 0.041666667f;     //...and since 60 minutes have to be 15 degrees, minutes are 15/60 (.25 degrees per minute)
     public static int HUD_DEGREES_FOR_SUN_MINUTE_TEN_SECOND_INTERVAL = 1;
     
     public enum WidgetType
@@ -111,31 +111,5 @@ public class MMCW {
         WOLFOS_ONLY,
         THREE_BELLS_AND_WOLFOS,
         FULL_DUSK
-    }
-    
-    //shouldn't need this anymore...
-    public static String GetAdsHiddenPayload()
-    {
-        return "th3m   @Ds Bbbeee 4HiI1Dde3EnMNm!";
-    }
-    
-    public static String GetDonateOnePayload()
-    {
-    	return "donated one rupee!";
-    }
-
-    public static String GetDonateThreePayload()
-    {
-    	return "donated three green rupees!";
-    }
-    
-    public static String GetDonateFivePayload()
-    {
-    	return "donated one blue rupee (five rupees)!";
-    }
-
-    public static boolean VerifyPayload(Purchase uncertain)
-    {
-        return uncertain != null && uncertain.getDeveloperPayload().equals(GetAdsHiddenPayload());
     }
 }

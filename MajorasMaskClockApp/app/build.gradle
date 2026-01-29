@@ -1,13 +1,14 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 17
-    buildToolsVersion "23.0.1"
+    compileSdk 34
+    namespace "com.lysolpionex.MajorasMaskClockWidget"
+
 
     defaultConfig {
         applicationId "com.lysolpionex.MajorasMaskClockWidget"
-        minSdkVersion 8
-        targetSdkVersion 19
+        minSdk 21
+        targetSdkVersion 34
     }
 
     buildTypes {
@@ -19,7 +20,20 @@ android {
 }
 
 dependencies {
-    compile files('libs/GoogleAdMobAdsSdk-6.4.1.jar')
-    compile 'com.android.support:support-v4:18.0.0'
-    compile 'com.android.support:appcompat-v7:18.0.0'
+    implementation('androidx.legacy:legacy-support-v4:1.0.0') {
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    }
+    implementation('androidx.appcompat:appcompat:1.7.0'){
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    }
+    implementation 'com.android.billingclient:billing:7.1.1'
+
+    configurations.all {
+        resolutionStrategy {
+            force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+            force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+        }
+    }
 }

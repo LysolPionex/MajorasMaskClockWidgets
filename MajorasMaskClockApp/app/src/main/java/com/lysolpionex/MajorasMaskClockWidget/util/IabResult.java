@@ -15,6 +15,10 @@
 
 package com.lysolpionex.MajorasMaskClockWidget.util;
 
+import com.android.billingclient.api.BillingClient;
+
+import org.jetbrains.annotations.Nullable;
+
 /**
  * Represents the result of an in-app billing operation.
  * A result is composed of a response code (an integer) and possibly a
@@ -27,18 +31,52 @@ public class IabResult {
     int mResponse;
     String mMessage;
 
-    public IabResult(int response, String message) {
+    public IabResult(int response, @Nullable String message) {
         mResponse = response;
-        if (message == null || message.trim().length() == 0) {
-            mMessage = IabHelper.getResponseDesc(response);
-        }
-        else {
-            mMessage = message + " (response: " + IabHelper.getResponseDesc(response) + ")";
+
+        String desc = getBillingResponseDesc(response);  // new helper below
+
+        if (message == null || message.trim().isEmpty()) {
+            mMessage = desc;
+        } else {
+            mMessage = message + " (response: " + desc + ")";
         }
     }
+
+    private static String getBillingResponseDesc(int code) {
+        switch (code) {
+            case BillingClient.BillingResponseCode.OK:
+                return "OK";
+            case BillingClient.BillingResponseCode.USER_CANCELED:
+                return "User canceled";
+            case BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE:
+                return "Service unavailable";
+            case BillingClient.BillingResponseCode.BILLING_UNAVAILABLE:
+                return "Billing unavailable";
+            case BillingClient.BillingResponseCode.ITEM_UNAVAILABLE:
+                return "Item unavailable";
+            case BillingClient.BillingResponseCode.DEVELOPER_ERROR:
+                return "Developer error";
+            case BillingClient.BillingResponseCode.ERROR:
+                return "Error";
+            case BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED:
+                return "Item already owned";
+            case BillingClient.BillingResponseCode.ITEM_NOT_OWNED:
+                return "Item not owned";
+            case BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED:
+                return "Feature not supported";
+            case BillingClient.BillingResponseCode.SERVICE_DISCONNECTED:
+                return "Service disconnected";
+            case BillingClient.BillingResponseCode.SERVICE_TIMEOUT:
+                return "Service timeout";
+            default:
+                return "Unknown (" + code + ")";
+        }
+    }
+
     public int getResponse() { return mResponse; }
     public String getMessage() { return mMessage; }
-    public boolean isSuccess() { return mResponse == IabHelper.BILLING_RESPONSE_RESULT_OK; }
+    public boolean isSuccess() { return mResponse == BillingClient.BillingResponseCode.OK; }
     public boolean isFailure() { return !isSuccess(); }
     public String toString() { return "IabResult: " + getMessage(); }
 }
