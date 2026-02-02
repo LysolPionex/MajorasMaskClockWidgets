@@ -1,9 +1,13 @@
 package com.lysolpionex.MajorasMaskClockWidget.RoundWidget;
 
-import android.app.PendingIntent;
-import android.appwidget.AppWidgetManager;
-
-import java.util.Calendar;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.util.Log;
+import android.widget.Toast;
 
 import com.lysolpionex.MajorasMaskClockWidget.R;
 import com.lysolpionex.MajorasMaskClockWidget.common.MMCW;
@@ -11,24 +15,22 @@ import com.lysolpionex.MajorasMaskClockWidget.common.MMCWPreferences;
 import com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetProvider;
 import com.lysolpionex.MajorasMaskClockWidget.common.Utils;
 
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Canvas;
-import android.net.Uri;
-import android.util.Log;
-import android.widget.RemoteViews;
-import android.widget.Toast;
+import java.util.Calendar;
 
 public class MajorasMaskRoundClockWidgetProvider extends MajorasMaskClockWidgetProvider
 {
     @Override
-    protected Class<?> GetBroadcastReceiverClass()
-    {
-        return AlarmManagerBroadcastReceiver.class;
+    protected Class<?> GetBroadcastReceiverClass() { return com.lysolpionex.MajorasMaskClockWidget.RoundWidget.AlarmManagerBroadcastReceiver.class; }
+    @Override
+    protected Class<?> GetWidgetProviderClass() { return MajorasMaskRoundClockWidgetProvider.class; }
+    public int getWidgetId() {
+        return R.id.round_widget;
+    }
+    public int getWidgetImageview() {
+        return R.id.round_widget_imageview;
+    }
+    public int getLayoutId() {
+        return R.layout.round_widget;
     }
 
     public void onEnabled(Context context)
@@ -43,27 +45,12 @@ public class MajorasMaskRoundClockWidgetProvider extends MajorasMaskClockWidgetP
         super.onDisabled(context);
     }
 
-    public RemoteViews BuildRemoteViews(Context context, int widgetID)
+    public Bitmap GetWidgetBitmap(Context context, int widgetID)
     {
-        Bitmap widgetBitmap = GetAnalogWidgetBitmap(context, widgetID);
-        
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.analog_widget);
-        views.setImageViewBitmap(R.id.widget_imageview, widgetBitmap);
-        
-        //make this view clickable
-        Intent intent = new Intent(context, com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetConfig.class);
-        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetID);
-        intent.setData(Uri.withAppendedPath(Uri.parse("abc" + "://widget/id/"), String.valueOf(widgetID)));
-        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, 0);
-        views.setOnClickPendingIntent(R.id.widget, pendingIntent);
-        
-        return views;
-    }
-    
-    static Bitmap GetAnalogWidgetBitmap(Context context, int widgetID)
-    {
-    	Calendar date = Calendar.getInstance();
-        
+        Toast.makeText(context, "Round: " + widgetID, Toast.LENGTH_LONG).show();
+
+        Calendar date = Calendar.getInstance();
+
         MMCWPreferences preferences = new MMCWPreferences(context, widgetID);
         int clockStyle = preferences.GetClockStyle();
         
@@ -130,7 +117,7 @@ public class MajorasMaskRoundClockWidgetProvider extends MajorasMaskClockWidgetP
         	Toast.makeText(context, "UNKNOWN CLOCK STYLE!!", Toast.LENGTH_LONG).show();
         	Log.d(MMCW.LogTag(), "UNKNOWN CLOCK STYLE!!");
         }
-        
+
         Bitmap dial = BitmapFactory.decodeResource(context.getResources(), dialID);                //the dial (doesn't move)
         Bitmap hourRing;        //the hour (inner face)
         
@@ -199,12 +186,6 @@ public class MajorasMaskRoundClockWidgetProvider extends MajorasMaskClockWidgetP
         
         return widgetBitmap;
     }
-
-    protected Class<?> GetWidgetProviderClass()
-    {
-        return MajorasMaskRoundClockWidgetProvider.class;
-    }
-
 }
 
 

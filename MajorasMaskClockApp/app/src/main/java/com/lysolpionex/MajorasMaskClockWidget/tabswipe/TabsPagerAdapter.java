@@ -30,7 +30,7 @@ public class TabsPagerAdapter extends FragmentPagerAdapter
 	@Override
 	public Fragment getItem(int index)
 	{
-        if(widgetType == MMCW.WidgetType.Normal.ordinal())
+        if(widgetType == MMCW.WidgetType.Round.ordinal())
         {
             switch (index)
             {

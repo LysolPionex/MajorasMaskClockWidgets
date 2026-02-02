@@ -10,8 +10,6 @@ import com.lysolpionex.MajorasMaskClockWidget.common.Utils;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.media.AudioManager;
-import android.media.MediaPlayer;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
 import android.util.Log;
@@ -33,7 +31,6 @@ import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.CompoundButton.OnCheckedChangeListener;
 import android.widget.SeekBar.OnSeekBarChangeListener;
 
-import java.io.IOException;
 import java.util.ArrayList;
 
 public class SoundAndVibrateConfigFragment extends Fragment

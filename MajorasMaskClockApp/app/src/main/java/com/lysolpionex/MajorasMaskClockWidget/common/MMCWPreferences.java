@@ -7,7 +7,6 @@ import android.content.SharedPreferences;
 import android.util.Log;
 
 
-
 /*******************************************************************
  * When adding a new preference to this class, be sure to add:
  * - a private string followed by _key
@@ -74,6 +73,7 @@ public class MMCWPreferences extends Activity
 
     public MMCWPreferences(Context context, int appWidgetID)
     {
+        Log.d(MMCW.LogTag(), "opening preferences " + MMCW.PrefsFileName() + appWidgetID, new Exception("Preferences stack trace"));
         //read in all the user preferences
         m_preferences = context.getSharedPreferences(MMCW.PrefsFileName() + appWidgetID, MODE_PRIVATE);
         m_commonPreferences = context.getSharedPreferences(MMCW.PrefsFileName() + DEFAULT_PREFERENCES_SUFFIX, MODE_PRIVATE);
@@ -639,7 +639,7 @@ public class MMCWPreferences extends Activity
 
     public static String DEFAULT_SILENT_TIMES               = "";
 
-    public static int DEFAULT_WIDGET_TYPE_INDEX             = MMCW.WidgetType.Normal.ordinal();
+    public static int DEFAULT_WIDGET_TYPE_INDEX             = MMCW.WidgetType.Round.ordinal();
     public static boolean DEFAULT_WIDGET_SETUP              = false;
 
     public static boolean DEFAULT_ADS_HIDDEN                = false;

@@ -7,10 +7,13 @@ import java.util.Calendar;
 import java.util.LinkedList;
 import java.util.TimeZone;
 
+import android.Manifest;
+
 import com.lysolpionex.MajorasMaskClockWidget.R;
 
 import android.app.Service;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -19,6 +22,8 @@ import android.graphics.Paint;
 import android.location.Location;
 import android.location.LocationManager;
 import android.location.LocationProvider;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.MediaPlayer.OnCompletionListener;
@@ -27,6 +32,8 @@ import android.os.Vibrator;
 import android.telephony.TelephonyManager;
 import android.util.Log;
 
+import androidx.core.content.ContextCompat;
+
 import net.sourceforge.zmanim.AstronomicalCalendar;
 import net.sourceforge.zmanim.util.GeoLocation;
 
@@ -34,9 +41,9 @@ public class Utils
 {
     final static LinkedList<Integer> playlist = new LinkedList<Integer>();
     final static MediaPlayer mediaPlayer = new MediaPlayer();
-    
+
     public static void ResetSounds() { playlist.clear(); }
-    
+
     public static String ColorIntToString(int color)
     {
         return String.format("#%06X", 0xFFFFFF & color);
@@ -60,20 +67,20 @@ public class Utils
         int dawnMinute = preferences.GetDawnMinute();
         int duskHour = preferences.GetDuskHour();
         int duskMinute = preferences.GetDuskMinute();
-        
+
         int theHour = currentDate.get(Calendar.HOUR_OF_DAY);
         int theMinute = currentDate.get(Calendar.MINUTE);
-        
+
         boolean dawnIsFirst = true;
-        
+
         if(duskHour < dawnHour ||
             (duskHour == dawnHour && duskMinute < dawnMinute) ) //tie goes to dawn
         {
             dawnIsFirst = false;
         }
-        
+
         boolean result;
-        
+
         if(dawnIsFirst)
         {
             result = ((theHour > dawnHour || (theHour == dawnHour && theMinute >= dawnMinute)) &&      //greater than dawn start
@@ -87,7 +94,7 @@ public class Utils
                      theHour > dawnHour ||
                      (theHour == dawnHour && theMinute >= dawnMinute);       //greater than dawn start
         }
-        
+
         return result;
     }
 
@@ -96,7 +103,7 @@ public class Utils
         int theHour = currentDate.get(Calendar.HOUR_OF_DAY);
         int theMinute = currentDate.get(Calendar.MINUTE);
 
-        return theHour == hourToSwitchToDayOrNight && 
+        return theHour == hourToSwitchToDayOrNight &&
                theMinute == minuteToSwitchToDayOrNight;
     }
 
@@ -104,13 +111,19 @@ public class Utils
     {
         int theHour = currentDate.get(Calendar.HOUR_OF_DAY);
         int theMinute = currentDate.get(Calendar.MINUTE);
-        
-        return theHour == (hourToSwitchToDayOrNight) && 
+
+        return theHour == (hourToSwitchToDayOrNight) &&
                theMinute == minuteToSwitchToDayOrNight;
     }
 
     public static Location GetLocation(Context context)
     {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+
+            throw new IllegalStateException("Cannot get location: ACCESS_COARSE_LOCATION permission not granted");
+        }
+
         LocationManager locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
 
         boolean isGPSEnabled = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
@@ -121,14 +134,10 @@ public class Utils
             return null;
         }
 
-        if(isNetworkEnabled)    //doesn't have to be very precise, and this uses less battery
-        {
-            return locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
-        }
-        else
-        {
-            return locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
-        }
+        //lower battery using network, really doesn't need anything precise for dawn/dusk time
+        String provider = isNetworkEnabled ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
+
+        return locationManager.getLastKnownLocation(provider);
     }
 
     public static int ClockStyleToSpinnerClockStylePosition(int clockStyle)
@@ -398,48 +407,73 @@ public class Utils
             return;
         }
         int resourceID = playlist.remove();
-        
-        AssetFileDescriptor fileDesc = context.getResources().openRawResourceFd(resourceID);
-        mediaPlayer.reset();
-        mediaPlayer.setAudioStreamType(AudioManager.STREAM_ALARM);
-        mediaPlayer.setVolume(volume, volume);
+        AssetFileDescriptor fileDesc = null;
 
         try
         {
+            fileDesc = context.getResources().openRawResourceFd(resourceID);
+            mediaPlayer.reset();
+
+            mediaPlayer.setAudioAttributes(
+                    new AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_ALARM)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+            );
+
+            // Audio focus handling
+            AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+            boolean focusGranted = true;
+
+            mediaPlayer.setVolume(volume, volume);
+
             mediaPlayer.setDataSource(fileDesc.getFileDescriptor(), fileDesc.getStartOffset(), fileDesc.getLength());
-            
-            mediaPlayer.setOnPreparedListener(new OnPreparedListener()
-            {                            
-                public void onPrepared(MediaPlayer mp)
+            fileDesc.close();
+
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {  // API 26+
+                AudioFocusRequest focusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                        .setAudioAttributes(
+                                new AudioAttributes.Builder()
+                                        .setUsage(AudioAttributes.USAGE_ALARM)
+                                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                        .build()
+                        )
+                        .build();
+
+                int result = audioManager.requestAudioFocus(focusRequest);
+                focusGranted = (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
+
+                // Optional: store focusRequest if you want to abandon it later
+                // (you can use a field or pass it through to onCompletion)
+            } else {
+                // Legacy audio focus (API 21–25)
+                int result = audioManager.requestAudioFocus(
+                        null,  // no change listener needed for simple case
+                        AudioManager.STREAM_ALARM,
+                        AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK
+                );
+                focusGranted = (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
+            }
+
+            if (!focusGranted) {
+                Log.w("PlaySounds", "Audio focus not granted");
+                // Optionally skip playback or retry later
+                return;
+            }
+
+            mediaPlayer.setOnPreparedListener(mp -> mp.start());
+
+            mediaPlayer.setOnCompletionListener(mp -> {
+                if(!playlist.isEmpty())
                 {
-                    TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService(Service.TELEPHONY_SERVICE);
-                    if(telephonyManager.getCallState() == TelephonyManager.CALL_STATE_IDLE)
-                    {
-                        mp.start();
-                    }
-                    else
-                    {
-                        mp.stop();
-                    }
+                    PlaySounds(context, volume);    //recurse until we done played dem all
+                }
+                else
+                {
+                    mediaPlayer.reset();
                 }
             });
-            
-            mediaPlayer.setOnCompletionListener(new OnCompletionListener()
-            {
-                @Override
-                public void onCompletion(MediaPlayer mp)
-                {
-                    if(!playlist.isEmpty())
-                    {
-                        Utils.PlaySounds(context, volume);    //recurse until we done played dem all
-                    }
-                    else
-                    {
-                        mediaPlayer.reset();
-                    }
-                }
-            });
-            
+
             mediaPlayer.prepareAsync();
         }
         catch (IllegalArgumentException e)
@@ -456,6 +490,16 @@ public class Utils
         {
             // TODO Auto-generated catch block
             e.printStackTrace();
+        }
+        finally {
+            // Always close file descriptor
+            if (fileDesc != null) {
+                try {
+                    fileDesc.close();
+                } catch (IOException e) {
+                    Log.w("PlaySounds", "Failed to close file descriptor", e);
+                }
+            }
         }
     }
     

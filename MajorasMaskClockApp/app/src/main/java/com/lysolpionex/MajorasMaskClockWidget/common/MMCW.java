@@ -1,7 +1,5 @@
 package com.lysolpionex.MajorasMaskClockWidget.common;
 
-import androidx.annotation.Nullable;
-
 public class MMCW {
     public static String LogTag() { return "MMCW"; }
     static String PrefsFileName() { return "MajorasMaskClockWidgetPreferences"; }
@@ -26,7 +24,7 @@ public class MMCW {
     
     public enum WidgetType
     {
-    	Normal,
+        Round,
     	HUD
     }
     

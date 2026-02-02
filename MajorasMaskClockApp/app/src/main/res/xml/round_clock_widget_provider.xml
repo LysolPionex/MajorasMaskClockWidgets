@@ -4,7 +4,7 @@
     android:minWidth="@dimen/appwidget_two_cells"
     android:minHeight="@dimen/appwidget_two_cells"
     android:updatePeriodMillis="3600000"
-    android:initialLayout="@layout/analog_widget"
+    android:initialLayout="@layout/round_widget"
     android:configure="com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetConfig"
     android:previewImage="@drawable/preview"
     android:widgetCategory="keyguard|home_screen"

@@ -1,24 +1,6 @@
 package com.lysolpionex.MajorasMaskClockWidget.HudWidget;
 
-import java.io.File;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.TimeZone;
-
-import com.lysolpionex.MajorasMaskClockWidget.R;
-import com.lysolpionex.MajorasMaskClockWidget.common.MMCW;
-import com.lysolpionex.MajorasMaskClockWidget.common.MMCWPreferences;
-import com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetConfig;
-import com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetProvider;
-import com.lysolpionex.MajorasMaskClockWidget.common.Utils;
-
-import android.app.AlarmManager;
-import android.app.PendingIntent;
-import android.appwidget.AppWidgetManager;
-import android.appwidget.AppWidgetProvider;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -27,39 +9,56 @@ import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.LightingColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.Typeface;
-import android.location.Location;
-import android.net.Uri;
 import android.util.Log;
-import android.widget.RemoteViews;
+import android.widget.Toast;
 
-import net.sourceforge.zmanim.AstronomicalCalendar;
-import net.sourceforge.zmanim.util.GeoLocation;
+import com.lysolpionex.MajorasMaskClockWidget.R;
+import com.lysolpionex.MajorasMaskClockWidget.common.MMCW;
+import com.lysolpionex.MajorasMaskClockWidget.common.MMCWPreferences;
+import com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetProvider;
+import com.lysolpionex.MajorasMaskClockWidget.common.Utils;
+
+import java.util.Calendar;
 
 public class MajorasMaskHudClockWidgetProvider extends MajorasMaskClockWidgetProvider
 {
-    public RemoteViews BuildRemoteViews(Context context, int widgetID)
-    {
-        Bitmap widgetBitmap = GetHUDWidgetBitmap(context, widgetID);
-
-        RemoteViews views = new RemoteViews(context.getPackageName(),
-                R.layout.hud_widget);
-        views.setImageViewBitmap(R.id.hud_widget_imageview, widgetBitmap);
-
-        // make this view clickable
-        Intent intent = new Intent(context, MajorasMaskClockWidgetConfig.class);
-        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetID);
-        intent.setData(Uri.withAppendedPath(Uri.parse("abc" + "://widget/id/"),
-                String.valueOf(widgetID)));
-        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0,
-                intent, 0);
-        views.setOnClickPendingIntent(R.id.hud_widget, pendingIntent);
-
-        return views;
+    @Override
+    protected Class<?> GetBroadcastReceiverClass() { return com.lysolpionex.MajorasMaskClockWidget.HudWidget.AlarmManagerBroadcastReceiver.class; }
+    @Override
+    protected Class<?> GetWidgetProviderClass() {
+        return MajorasMaskHudClockWidgetProvider.class;
+    }
+    public int getWidgetId() {
+        Log.d(MMCW.LogTag(), "hud getWidgetId ", new Exception("hud getWidgetId stack trace"));
+        return R.id.hud_widget;
+    }
+    public int getWidgetImageview() {
+        Log.d(MMCW.LogTag(), "hud getWidgetImageView ", new Exception("hud getWidgetImageView stack trace"));
+        return R.id.hud_widget_imageview;
+    }
+    public int getLayoutId() {
+        Log.d(MMCW.LogTag(), "hud getLayoutId ", new Exception("hud getLayoutId stack trace"));
+        return R.layout.hud_widget;
     }
 
-    static Bitmap GetHUDWidgetBitmap(Context context, int widgetID) {
+    public void onEnabled(Context context)
+    {
+        Log.d(MMCW.LogTag(), "Hud Enabled");
+
+        MMCWPreferences preferences = new MMCWPreferences(context, getWidgetId());
+        preferences.SetWidgetType(MMCW.WidgetType.HUD.ordinal());
+
+        super.onEnabled(context);
+    }
+
+    public void onDisabled(Context context)
+    {
+        Log.d(MMCW.LogTag(), "Hud Disabled");
+        super.onDisabled(context);
+    }
+
+    public Bitmap GetWidgetBitmap(Context context, int widgetID) {
+        Log.d(MMCW.LogTag(), "HUD bitmap: " + widgetID);
         Calendar date = Calendar.getInstance();
 
         MMCWPreferences preferences = new MMCWPreferences(context, widgetID);
@@ -259,29 +258,6 @@ public class MajorasMaskHudClockWidgetProvider extends MajorasMaskClockWidgetPro
         default:
             return R.drawable.hud_clock_hour_12;
         }
-    }
-
-    public void onEnabled(Context context)
-    {
-        Log.d(MMCW.LogTag(), "Hud Enabled");
-        super.onEnabled(context);
-    }
-
-    public void onDisabled(Context context)
-    {
-        Log.d(MMCW.LogTag(), "Hud Disabled");
-        super.onDisabled(context);
-    }
-
-    @Override
-    protected Class<?> GetWidgetProviderClass() {
-        return MajorasMaskHudClockWidgetProvider.class;
-    }
-
-    @Override
-    protected Class<?> GetBroadcastReceiverClass()
-    {
-        return com.lysolpionex.MajorasMaskClockWidget.HudWidget.AlarmManagerBroadcastReceiver.class;
     }
 
 }
