@@ -1,31 +1,19 @@
 package com.lysolpionex.MajorasMaskClockWidget.tabswipe;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.util.Log;
+
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.lysolpionex.MajorasMaskClockWidget.R;
-import com.lysolpionex.MajorasMaskClockWidget.common.ColorPanelView;
-import com.lysolpionex.MajorasMaskClockWidget.common.ColorPickerView;
-import com.lysolpionex.MajorasMaskClockWidget.common.ColorPickerView.OnColorChangedListener;
-import com.lysolpionex.MajorasMaskClockWidget.common.MMCW;
 import com.lysolpionex.MajorasMaskClockWidget.common.MMCWPreferences;
 import com.lysolpionex.MajorasMaskClockWidget.common.MajorasMaskClockWidgetConfig;
-import com.lysolpionex.MajorasMaskClockWidget.common.Utils;
 
 public abstract class GraphicsConfigFragment extends Fragment
 {

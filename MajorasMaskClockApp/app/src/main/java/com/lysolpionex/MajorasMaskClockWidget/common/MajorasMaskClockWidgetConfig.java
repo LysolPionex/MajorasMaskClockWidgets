@@ -1,10 +1,11 @@
 package com.lysolpionex.MajorasMaskClockWidget.common;
 
+import com.lysolpionex.MajorasMaskClockWidget.HudWidget.MajorasMaskHudClockWidgetProvider;
 import com.lysolpionex.MajorasMaskClockWidget.RoundWidget.MajorasMaskRoundClockWidgetProvider;
 import com.lysolpionex.MajorasMaskClockWidget.R;
-import com.lysolpionex.MajorasMaskClockWidget.HudWidget.MajorasMaskHudClockWidgetProvider;
 import com.lysolpionex.MajorasMaskClockWidget.tabswipe.TabsPagerAdapter;
 
+import android.appwidget.AppWidgetProviderInfo;
 import android.os.Bundle;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.ActionBar.Tab;
@@ -48,9 +49,34 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
     {
         // send the first widget update
         final Context context = this;
-        
+
+        mAppWidgetID = getIntent().getIntExtra(
+                AppWidgetManager.EXTRA_APPWIDGET_ID,
+                AppWidgetManager.INVALID_APPWIDGET_ID
+        );
+
+        if (mAppWidgetID == AppWidgetManager.INVALID_APPWIDGET_ID) {
+            setResult(RESULT_CANCELED);
+            finish();
+            Log.w(MMCW.LogTag(), "Config: AppWidgetId: invalid");
+            return;
+        }
+        Log.d(MMCW.LogTag(), "Config: AppWidgetId: " + mAppWidgetID);
+
         AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);          //this is throwing a null pointer exception when you add the widget a second time sometimesS...
-        
+        AppWidgetProviderInfo providerInfo = appWidgetManager.getAppWidgetInfo(mAppWidgetID);
+
+        ComponentName provider = providerInfo.provider;
+        int widgetType = MMCW.WidgetType.Round.ordinal();
+        if (provider.getClassName().contains("Round")) {
+            Log.d("Config", "Round provider.");
+        } else if (provider.getClassName().contains("Hud")) {
+            Log.d("Config", "Hud provider.");
+            widgetType = MMCW.WidgetType.HUD.ordinal();
+        } else {
+            Log.w("Config", "Unexpected provider: " + provider.getClassName() + ". Defaulting to Round.");
+        }
+
         MMCWPreferences preferences = new MMCWPreferences(this, mAppWidgetID);
 
         preferences.SetWidgetSetup(true);
@@ -66,15 +92,15 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
         }
         
         int[] widgetIDs;
-        int widgetType = MMCW.WidgetType.Normal.ordinal();
 
-        if(preferences.GetWidgetType() == MMCW.WidgetType.Normal.ordinal())
+
+        if(preferences.GetWidgetType() == MMCW.WidgetType.Round.ordinal())
         {
             widgetIDs = AppWidgetManager.getInstance(context).getAppWidgetIds(new ComponentName(context, MajorasMaskRoundClockWidgetProvider.class));
 
             //immediately update the widget (cause the user doesn't want to wait for the first timed update).
-        	new MajorasMaskRoundClockWidgetProvider().onUpdate(this, appWidgetManager, widgetIDs );
-        	widgetType = MMCW.WidgetType.Normal.ordinal();
+            new MajorasMaskRoundClockWidgetProvider().onUpdate(this, appWidgetManager, widgetIDs );
+            widgetType = MMCW.WidgetType.Round.ordinal();
         }
         else
         {
@@ -84,7 +110,7 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
             new MajorasMaskHudClockWidgetProvider().onUpdate(this, appWidgetManager, widgetIDs );
             widgetType = MMCW.WidgetType.HUD.ordinal();
         }
-        
+
         Intent resultValue = new Intent();
         resultValue.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, mAppWidgetID);
         resultValue.putExtra(MMCW.EXTRA_WIDGET_TYPE, widgetType);
@@ -94,12 +120,6 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
         finish();
     }
 
-    void complain(String message)
-    {
-        Log.e(MMCW.LogTag(), "**** TrivialDrive Error: " + message);
-        alert("Error: " + message);
-    }
-    
     void alert(String message)
     {
         AlertDialog.Builder bld = new AlertDialog.Builder(this);
@@ -130,7 +150,6 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
         {
             Log.e(MMCW.LogTag(), "mAppWidgetID is invalid");
             finish();
-            
         }
         
         setResult(RESULT_CANCELED); // if the user just backs out, it takes it as cancelled
@@ -140,7 +159,7 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
         preferences = new MMCWPreferences(this, mAppWidgetID);
         tempPrefs.Load();
 
-        // Initilization
+        // Initialization
         viewPager = (ViewPager) findViewById(R.id.configPager);
 
         //on swiping the viewpager make respective tab selected
@@ -215,7 +234,7 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
     	public int diamondColor;
     	public int diamondCustomColor;
     	
-        private void Load()
+        void Load()
         {
         	MMCWPreferences currentPreferences = new MMCWPreferences(mContext, mAppWidgetID);
 
@@ -247,7 +266,7 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
         	tempPrefs.diamondCustomColor = currentPreferences.GetDiamondCustomColor();
         }
         
-        private void Save()
+        void Save()
         {
         	MMCWPreferences currentPreferences = new MMCWPreferences(mContext, mAppWidgetID);
 

@@ -7,9 +7,12 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.location.Location;
+import android.net.Uri;
 import android.util.Log;
 import android.widget.RemoteViews;
+import android.widget.Toast;
 
 import net.sourceforge.zmanim.AstronomicalCalendar;
 import net.sourceforge.zmanim.util.GeoLocation;
@@ -22,7 +25,11 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
 {
     protected abstract Class<?> GetBroadcastReceiverClass();
 
-    public abstract RemoteViews BuildRemoteViews(Context context, int widgetID);
+
+    public abstract Bitmap GetWidgetBitmap(Context context, int widgetID);
+    public abstract int getLayoutId();
+    public abstract int getWidgetImageview();
+    public abstract int getWidgetId();
     protected abstract Class<?> GetWidgetProviderClass();
 
     public void onDeleted(Context context, int[] appWidgetIds){}
@@ -33,7 +40,7 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
 
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Intent intent = new Intent(context, GetBroadcastReceiverClass());
-        PendingIntent sender = PendingIntent.getBroadcast(context, 0, intent, 0);
+        PendingIntent sender = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
 
         Calendar cal = Calendar.getInstance();
         cal.clear(Calendar.MILLISECOND);
@@ -48,7 +55,7 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
     public void onDisabled(Context context)
     {
         Intent intent = new Intent(context, GetBroadcastReceiverClass());
-        PendingIntent sender = PendingIntent.getBroadcast(context, 0, intent, 0);
+        PendingIntent sender = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         alarmManager.cancel(sender);
 
@@ -57,6 +64,7 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
 
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds)
     {
+        Toast.makeText(context, "parent! parent! parent! parent! parent!", Toast.LENGTH_SHORT).show();
         updateAll(context);
     }
 
@@ -111,6 +119,7 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
 
     public void update(Context context, AppWidgetManager appWidgetManager, int currentWidgetID)
     {
+        Toast.makeText(context, "upDaTE! upDaTE! upDaTE! upDaTE!", Toast.LENGTH_LONG).show();
         MMCWPreferences preferences = new MMCWPreferences(context, currentWidgetID);
 
         // set current date
@@ -120,5 +129,22 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
         appWidgetManager.updateAppWidget(currentWidgetID, views);
 
         Utils.PlaySoundsAndVibrate(context, preferences, date);
+    }
+
+    public RemoteViews BuildRemoteViews(Context context, int widgetID)
+    {
+        Bitmap widgetBitmap = GetWidgetBitmap(context, widgetID);
+
+        RemoteViews views = new RemoteViews(context.getPackageName(), getLayoutId());
+        views.setImageViewBitmap(getWidgetImageview(), widgetBitmap);
+
+        //make this view clickable
+        Intent intent = new Intent(context, MajorasMaskClockWidgetConfig.class);
+        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetID);
+        intent.setData(Uri.withAppendedPath(Uri.parse("abc" + "://widget/id/"), String.valueOf(widgetID)));
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(getWidgetId(), pendingIntent);
+
+        return views;
     }
 }

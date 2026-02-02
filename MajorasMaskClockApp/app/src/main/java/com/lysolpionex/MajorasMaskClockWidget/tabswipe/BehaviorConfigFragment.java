@@ -134,7 +134,7 @@ public class BehaviorConfigFragment extends Fragment
     {
         final CheckBox useLocalDawnDuskTimeCheckBox = (CheckBox) mRootView.findViewById(R.id.useLocalDawnDuskTime);
 
-        if(preferences.GetWidgetType() == MMCW.WidgetType.Normal.ordinal())
+        if(preferences.GetWidgetType() == MMCW.WidgetType.Round.ordinal())
         {
             mRootView.findViewById(R.id.willNotAffectHUDGraphicsOnlyAffectsSoundTextView).setVisibility(View.GONE); //this just informs the user that these are only for sound
         }

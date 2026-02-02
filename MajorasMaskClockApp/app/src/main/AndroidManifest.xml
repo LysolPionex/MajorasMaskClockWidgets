@@ -10,9 +10,6 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" / -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
@@ -45,7 +42,7 @@
 
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/clock_widget_provider" />
+                android:resource="@xml/round_clock_widget_provider" />
         </receiver>
         <receiver
             android:name=".HudWidget.MajorasMaskHudClockWidgetProvider"
