@@ -61,23 +61,29 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
             Log.w(MMCW.LogTag(), "Config: AppWidgetId: invalid");
             return;
         }
-        Log.d(MMCW.LogTag(), "Config: AppWidgetId: " + mAppWidgetID);
 
-        AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);          //this is throwing a null pointer exception when you add the widget a second time sometimesS...
+        AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);          //this is throwing a null pointer exception when you add the widget a second time sometimes...
         AppWidgetProviderInfo providerInfo = appWidgetManager.getAppWidgetInfo(mAppWidgetID);
 
-        ComponentName provider = providerInfo.provider;
-        int widgetType = MMCW.WidgetType.Round.ordinal();
-        if (provider.getClassName().contains("Round")) {
-            Log.d("Config", "Round provider.");
-        } else if (provider.getClassName().contains("Hud")) {
-            Log.d("Config", "Hud provider.");
-            widgetType = MMCW.WidgetType.HUD.ordinal();
-        } else {
-            Log.w("Config", "Unexpected provider: " + provider.getClassName() + ". Defaulting to Round.");
-        }
+        ComponentName providerName = providerInfo.provider;
 
         MMCWPreferences preferences = new MMCWPreferences(this, mAppWidgetID);
+
+        MajorasMaskClockWidgetProvider provider = new MajorasMaskRoundClockWidgetProvider();;
+
+        int widgetType = MMCW.WidgetType.Round.ordinal();
+        if (providerName.getClassName().contains("Round"))
+        {
+            preferences.SetWidgetType(MMCW.WidgetType.Round.ordinal());
+        }
+        else if (providerName.getClassName().contains("Hud"))
+        {
+            provider = new MajorasMaskHudClockWidgetProvider();
+            preferences.SetWidgetType(MMCW.WidgetType.HUD.ordinal());
+            widgetType = MMCW.WidgetType.HUD.ordinal();
+        } else {
+            Log.w("Config", "Unexpected provider: " + providerName.getClassName() + ". Defaulting to Round.");
+        }
 
         preferences.SetWidgetSetup(true);
 
@@ -90,30 +96,14 @@ public class MajorasMaskClockWidgetConfig extends AppCompatActivity implements A
         {
             Utils.ResetSounds();    //this can act as a failsafe if the customer needs to reset for some reason
         }
-        
-        int[] widgetIDs;
 
-
-        if(preferences.GetWidgetType() == MMCW.WidgetType.Round.ordinal())
-        {
-            widgetIDs = AppWidgetManager.getInstance(context).getAppWidgetIds(new ComponentName(context, MajorasMaskRoundClockWidgetProvider.class));
-
-            //immediately update the widget (cause the user doesn't want to wait for the first timed update).
-            new MajorasMaskRoundClockWidgetProvider().onUpdate(this, appWidgetManager, widgetIDs );
-            widgetType = MMCW.WidgetType.Round.ordinal();
-        }
-        else
-        {
-            widgetIDs = AppWidgetManager.getInstance(context).getAppWidgetIds(new ComponentName(context, MajorasMaskHudClockWidgetProvider.class));
-
-            //immediately update the widget (cause the user doesn't want to wait for the first timed update).
-            new MajorasMaskHudClockWidgetProvider().onUpdate(this, appWidgetManager, widgetIDs );
-            widgetType = MMCW.WidgetType.HUD.ordinal();
-        }
+        //immediately update the widget (cause the user doesn't want to wait for the first timed update).
+        provider.onUpdate(this, appWidgetManager, mAppWidgetID);
 
         Intent resultValue = new Intent();
-        resultValue.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, mAppWidgetID);
+        resultValue.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, mAppWidgetID);    //TODO: i think we can eliminate widgetType, but need to check where extras are used...
         resultValue.putExtra(MMCW.EXTRA_WIDGET_TYPE, widgetType);
+        Log.d(MMCW.LogTag(), "put extra widget type: " + widgetType);
         
         setResult(RESULT_OK, resultValue);
         

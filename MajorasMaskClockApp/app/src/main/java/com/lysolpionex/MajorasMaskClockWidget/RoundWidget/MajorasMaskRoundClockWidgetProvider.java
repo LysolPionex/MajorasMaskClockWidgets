@@ -33,22 +33,12 @@ public class MajorasMaskRoundClockWidgetProvider extends MajorasMaskClockWidgetP
         return R.layout.round_widget;
     }
 
-    public void onEnabled(Context context)
-    {
-        Log.d(MMCW.LogTag(), "Round Enabled");
-        super.onEnabled(context);
-    }
+    public void onEnabled(Context context) { super.onEnabled(context); }
 
-    public void onDisabled(Context context)
-    {
-        Log.d(MMCW.LogTag(), "Round Disabled");
-        super.onDisabled(context);
-    }
+    public void onDisabled(Context context) { super.onDisabled(context); }
 
     public Bitmap GetWidgetBitmap(Context context, int widgetID)
     {
-        Toast.makeText(context, "Round: " + widgetID, Toast.LENGTH_LONG).show();
-
         Calendar date = Calendar.getInstance();
 
         MMCWPreferences preferences = new MMCWPreferences(context, widgetID);
@@ -115,7 +105,7 @@ public class MajorasMaskRoundClockWidgetProvider extends MajorasMaskClockWidgetP
         {
         	dialID = hourID = hourNightID = minuteID = 0;
         	Toast.makeText(context, "UNKNOWN CLOCK STYLE!!", Toast.LENGTH_LONG).show();
-        	Log.d(MMCW.LogTag(), "UNKNOWN CLOCK STYLE!!");
+        	Log.w(MMCW.LogTag(), "UNKNOWN CLOCK STYLE!!");
         }
 
         Bitmap dial = BitmapFactory.decodeResource(context.getResources(), dialID);                //the dial (doesn't move)

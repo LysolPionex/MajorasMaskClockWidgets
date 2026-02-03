@@ -73,7 +73,6 @@ public class MMCWPreferences extends Activity
 
     public MMCWPreferences(Context context, int appWidgetID)
     {
-        Log.d(MMCW.LogTag(), "opening preferences " + MMCW.PrefsFileName() + appWidgetID, new Exception("Preferences stack trace"));
         //read in all the user preferences
         m_preferences = context.getSharedPreferences(MMCW.PrefsFileName() + appWidgetID, MODE_PRIVATE);
         m_commonPreferences = context.getSharedPreferences(MMCW.PrefsFileName() + DEFAULT_PREFERENCES_SUFFIX, MODE_PRIVATE);

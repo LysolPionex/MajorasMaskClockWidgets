@@ -28,23 +28,12 @@ public class MajorasMaskHudClockWidgetProvider extends MajorasMaskClockWidgetPro
     protected Class<?> GetWidgetProviderClass() {
         return MajorasMaskHudClockWidgetProvider.class;
     }
-    public int getWidgetId() {
-        Log.d(MMCW.LogTag(), "hud getWidgetId ", new Exception("hud getWidgetId stack trace"));
-        return R.id.hud_widget;
-    }
-    public int getWidgetImageview() {
-        Log.d(MMCW.LogTag(), "hud getWidgetImageView ", new Exception("hud getWidgetImageView stack trace"));
-        return R.id.hud_widget_imageview;
-    }
-    public int getLayoutId() {
-        Log.d(MMCW.LogTag(), "hud getLayoutId ", new Exception("hud getLayoutId stack trace"));
-        return R.layout.hud_widget;
-    }
+    public int getWidgetId() { return R.id.hud_widget; }
+    public int getWidgetImageview() { return R.id.hud_widget_imageview; }
+    public int getLayoutId() { return R.layout.hud_widget; }
 
     public void onEnabled(Context context)
     {
-        Log.d(MMCW.LogTag(), "Hud Enabled");
-
         MMCWPreferences preferences = new MMCWPreferences(context, getWidgetId());
         preferences.SetWidgetType(MMCW.WidgetType.HUD.ordinal());
 
@@ -53,12 +42,10 @@ public class MajorasMaskHudClockWidgetProvider extends MajorasMaskClockWidgetPro
 
     public void onDisabled(Context context)
     {
-        Log.d(MMCW.LogTag(), "Hud Disabled");
         super.onDisabled(context);
     }
 
     public Bitmap GetWidgetBitmap(Context context, int widgetID) {
-        Log.d(MMCW.LogTag(), "HUD bitmap: " + widgetID);
         Calendar date = Calendar.getInstance();
 
         MMCWPreferences preferences = new MMCWPreferences(context, widgetID);

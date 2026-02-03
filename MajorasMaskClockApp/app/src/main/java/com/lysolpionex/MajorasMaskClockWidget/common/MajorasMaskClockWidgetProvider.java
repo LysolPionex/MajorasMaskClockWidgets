@@ -62,17 +62,26 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
         super.onDisabled(context);  //likely unnecessary, but good coding practice
     }
 
-    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds)
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int appWidgetId)
     {
-        Toast.makeText(context, "parent! parent! parent! parent! parent!", Toast.LENGTH_SHORT).show();
-        updateAll(context);
+        int []appWidgetIds = new int[]{appWidgetId};
+
+        updateAll(context, appWidgetManager, appWidgetIds);
     }
 
-    public void updateAll(Context context)
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds)
     {
-        AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
+        updateAll(context, appWidgetManager, appWidgetIds);
+    }
 
-        int[] allWidgetIDs = AppWidgetManager.getInstance(context).getAppWidgetIds(new ComponentName(context, GetWidgetProviderClass()));
+    public void updateAll(Context context) {
+        AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
+        int[] appWidgetIds = AppWidgetManager.getInstance(context).getAppWidgetIds(new ComponentName(context, GetWidgetProviderClass()));
+
+        updateAll(context, appWidgetManager, appWidgetIds);
+    }
+    public void updateAll(Context context, AppWidgetManager appWidgetManager, int[] allWidgetIDs)
+    {
         if(allWidgetIDs.length == 0)
         {
             Log.d(MMCW.LogTag(), "There are no Widgets");
@@ -98,7 +107,7 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
             calendar.setTime(astronomicalCalendar.getSunset());
             preferences.SetLocalDuskTime(calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE));
 
-            Log.d(MMCW.LogTag(), "sunrise: " + astronomicalCalendar.getSunrise().toString() + "\tsunset: " + astronomicalCalendar.getSunset() + "\tLoc: " + location.getLatitude() + "," + location.getLongitude());
+            Log.i(MMCW.LogTag(), "sunrise: " + astronomicalCalendar.getSunrise().toString() + "\tsunset: " + astronomicalCalendar.getSunset() + "\tLoc: " + location.getLatitude() + "," + location.getLongitude());
         }
 
         //this loop iterates over each instance of this widget, and updates each according to their own preferences
@@ -119,7 +128,6 @@ public abstract class MajorasMaskClockWidgetProvider extends AppWidgetProvider
 
     public void update(Context context, AppWidgetManager appWidgetManager, int currentWidgetID)
     {
-        Toast.makeText(context, "upDaTE! upDaTE! upDaTE! upDaTE!", Toast.LENGTH_LONG).show();
         MMCWPreferences preferences = new MMCWPreferences(context, currentWidgetID);
 
         // set current date
